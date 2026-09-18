@@ -1,30 +1,34 @@
-import { resolve } from "path";
-import { defineConfig, externalizeDepsPlugin } from "electron-vite";
-import react from "@vitejs/plugin-react";
+import { resolve } from 'path'
+import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
+import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
     resolve: {
       alias: {
-        "@/lib": resolve("src/main/lib"),
-        "@/shared": resolve("src/shared"),
-      },
-    },
+        '@/lib': resolve('src/main/lib'),
+        '@shared': resolve('src/shared')
+      }
+    }
   },
   preload: {
-    plugins: [externalizeDepsPlugin()],
+    plugins: [externalizeDepsPlugin()]
   },
   renderer: {
     resolve: {
       alias: {
-        "@renderer": resolve("src/renderer/src"),
-        "@shared": resolve("src/shared"),
-        "@/components": resolve("src/renderer/src/components"),
-        "@/utils": resolve("src/renderer/src/utils"),
-        "@/hooks": resolve("src/renderer/src/hooks"),
-      },
+        '@renderer': resolve('src/renderer/src'),
+        '@shared': resolve('src/shared'),
+        '@/components': resolve('src/renderer/src/components'),
+        '@/utils': resolve('src/renderer/src/utils'),
+        '@/hooks': resolve('src/renderer/src/hooks'),
+        '@/store': resolve('src/renderer/src/store'),
+        '@/editors': resolve('src/renderer/src/editors'),
+        '@/panels': resolve('src/renderer/src/panels'),
+        '@/data': resolve('src/renderer/src/data')
+      }
     },
-    plugins: [react()],
-  },
-});
+    plugins: [react()]
+  }
+})
